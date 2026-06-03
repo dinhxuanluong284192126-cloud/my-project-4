@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện ảnh tương tác</title>
+    <style>
+        #image {
+            width: 450px;
+            height: 300px;
+            border: 2px solid #333;
+            background-color: #e0e0e0;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+        .preview {
+            width: 120px;
+            height: 90px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            margin: 5px;
+        }
+        .preview:hover, .preview:focus {
+            border: 3px solid red;
+            outline: none;
+        }
+    </style>
+</head>
+<body onload="setupTabIndex()">
+    <div id="image">Di chuột hoặc dùng phím Tab chọn ảnh bên dưới để hiển thị ở đây.</div>
+    <div id="gallery">
+        <img class="preview" alt="Phong cảnh miền núi" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" alt="Bãi biển hoàng hôn" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" alt="Thành phố về đêm" src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" alt="Rừng nhiệt đới sương mù" src="https://images.unsplash.com/photo-1511497584788-876760111969?w=400" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" alt="Sa mạc cằn cỗi" src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?w=400" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" alt="Đường phố mùa đông" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    </div>
+    <script>
+        function upDate(previewPic) {
+            const imageDiv = document.getElementById("image");
+            imageDiv.innerHTML = previewPic.alt;
+            imageDiv.style.backgroundImage = `url('${previewPic.src}')`;
+            console.log(previewPic.alt);
+        }
+        function unDo() {
+            const imageDiv = document.getElementById("image");
+            imageDiv.style.backgroundImage = "url('')";
+            imageDiv.innerHTML = "Di chuột hoặc dùng phím Tab chọn ảnh bên dưới để hiển thị ở đây";
+        }
+        function setupTabIndex() {
+            console.log("onload đã kích hoạt");
+            const images = document.querySelectorAll(".preview");
+            for (let i = 0; i < images.length; i++) {
+                images[i].setAttribute("tabindex", "0");
+                console.log(`thêm tabindex="0" cho ảnh thứ ${i + 1}`);
+            }
+        }
+    </script>
+</body>
+</html>
